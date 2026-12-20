@@ -18,19 +18,25 @@ solving systems of linear equations.
 
 Given a linear system
 
-\[ Ax=b, \]
+$$
+Ax=b,
+$$
 
-where (A) is a real, symmetric, positive-definite matrix, Cholesky
+where $A$ is a real, symmetric, positive-definite matrix, Cholesky
 decomposition factors the matrix as
 
-\[ A=LL\^T, \]
+$$
+A=LL^T,
+$$
 
-where (L) is a lower-triangular matrix with positive diagonal entries
-and (L\^T) is its transpose.
+where $L$ is a lower-triangular matrix with positive diagonal entries
+and $L^T$ is its transpose.
 
 The original system is then solved in two stages:
 
-\[ Ly=b,`\qquad `{=tex}L\^Tx=y. \]
+$$
+Ly=b,\qquad L^Tx=y.
+$$
 
 The project is not intended to be just a function that calls a
 ready-made numerical library. The team will implement the algorithm from
@@ -79,9 +85,9 @@ By completing the project, the team should be able to:
 4.  Forward substitution.
 5.  Backward substitution.
 6.  Step-by-step factorization trace.
-7.  Display of matrices (A), (L), and (L\^T).
-8.  Reconstruction (LL\^T) and factorization error.
-9.  Final solution (x) and residual (b-Ax).
+7.  Display of matrices $A$, $L$, and $L^T$.
+8.  Reconstruction $LL^T$ and factorization error.
+9.  Final solution $x$ and residual $b-Ax$.
 10. Comparison with NumPy's reference result.
 11. A basic interactive interface.
 12. Automated tests and project report.
@@ -92,7 +98,7 @@ By completing the project, the team should be able to:
     size.
 -   Pause, resume, next-step, and previous-step controls.
 -   Visual highlighting of the matrix entry being calculated.
--   Heatmaps for (A), (L), and (LL\^T).
+-   Heatmaps for $A$, $L$, and $LL^T$.
 -   Compare Cholesky with Gaussian elimination with pivoting.
 -   Execution-time plots for increasing matrix sizes.
 -   Study the effect of conditioning on numerical error.
@@ -108,22 +114,24 @@ solver, trace, and tests are working correctly.
 
 We want to solve
 
-\[ Ax=b, \]
+$$
+Ax=b,
+$$
 
 where:
 
--   (A`\in`{=tex}`\mathbb{R}`{=tex}\^{n`\times `{=tex}n}) is the
+-   $A\in\mathbb{R}^{n\times n}$ is the
     coefficient matrix.
--   (x`\in`{=tex}`\mathbb{R}`{=tex}\^{n}) is the unknown vector.
--   (b`\in`{=tex}`\mathbb{R}`{=tex}\^{n}) is the right-hand-side vector.
+-   $x\in\mathbb{R}^{n}$ is the unknown vector.
+-   $b\in\mathbb{R}^{n}$ is the right-hand-side vector.
 
 ### 4.2 Conditions for Cholesky
 
-The matrix (A) must be:
+The matrix $A$ must be:
 
 1.  **Square:** same number of rows and columns.
-2.  **Symmetric:** (A=A\^T), within a chosen floating-point tolerance.
-3.  **Positive definite:** for every nonzero vector (z), (z\^TAz\>0).
+2.  **Symmetric:** $A=A^T$, within a chosen floating-point tolerance.
+3.  **Positive definite:** for every nonzero vector $z$, $z^TAz>0$.
 
 Positive definiteness can be checked using a reliable numerical
 procedure, such as attempting Cholesky factorization and verifying that
@@ -133,18 +141,23 @@ definiteness.
 
 ### 4.3 Factorization formulas
 
-We seek a lower-triangular matrix (L) satisfying
+We seek a lower-triangular matrix $L$ satisfying
 
-\[ A=LL\^T. \]
+$$
+A=LL^T.
+$$
 
 For diagonal entries:
 
-\[ L\_{ii}=`\sqrt{A_{ii}-\sum_{k=1}^{i-1}L_{ik}^2}`{=tex}. \]
+$$
+L_{ii}=\sqrt{A_{ii}-\sum_{k=1}^{i-1}L_{ik}^2}.
+$$
 
-For entries below the diagonal, (i\>j):
+For entries below the diagonal, $i>j$:
 
-\[ L\_{ij}= `\frac{A_{ij}-\sum_{k=1}^{j-1}L_{ik}L_{jk}}{L_{jj}}`{=tex}.
-\]
+$$
+L_{ij}= \frac{A_{ij}-\sum_{k=1}^{j-1}L_{ik}L_{jk}}{L_{jj}}.
+$$
 
 Entries above the diagonal are zero.
 
@@ -155,13 +168,17 @@ mathematical indices map to Python indices.
 
 After factorization:
 
-\[ Ly=b \]
+$$
+Ly=b
+$$
 
 is solved using forward substitution.
 
 Then:
 
-\[ L\^Tx=y \]
+$$
+L^Tx=y
+$$
 
 is solved using backward substitution.
 
@@ -172,31 +189,43 @@ in the testing and comparison modules as an independent reference.
 
 Factorization reconstruction error:
 
-\[ E_f=\|A-LL\^T\|\_F. \]
+$$
+E_f=\|A-LL^T\|_F.
+$$
 
 Relative reconstruction error (with safe handling when the denominator
 is zero):
 
-\[ E\_{f,`\mathrm{rel}`{=tex}}= `\frac{\|A-LL^T\|_F}{\|A\|_F}`{=tex}. \]
+$$
+E_{f,\mathrm{rel}}= \frac{\|A-LL^T\|_F}{\|A\|_F}.
+$$
 
 Solution residual:
 
-\[ r=b-Ax. \]
+$$
+r=b-Ax.
+$$
 
 Residual norm:
 
-\[ E_s=\|b-Ax\|\_2. \]
+$$
+E_s=\|b-Ax\|_2.
+$$
 
 Relative residual:
 
-\[ E\_{s,`\mathrm{rel}`{=tex}}= `\frac{\|b-Ax\|_2}{\|b\|_2}`{=tex}, \]
+$$
+E_{s,\mathrm{rel}}= \frac{\|b-Ax\|_2}{\|b\|_2},
+$$
 
-with an explicit convention for (b=0).
+with an explicit convention for $b=0$.
 
 Also compare the computed solution against a reference solution when
 appropriate:
 
-\[ E_x=\|x-x\_{`\mathrm{ref}`{=tex}}\|\_2. \]
+$$
+E_x=\|x-x_{\mathrm{ref}}\|_2.
+$$
 
 Explain in the report that a small residual does not necessarily imply a
 small solution error for an ill-conditioned system.
@@ -209,8 +238,8 @@ The project should be divided into independent modules.
 
 Responsibilities:
 
--   Check that (A) is two-dimensional and square.
--   Check that (b) has the correct dimension.
+-   Check that $A$ is two-dimensional and square.
+-   Check that $b$ has the correct dimension.
 -   Check that entries are finite (no NaN or infinity).
 -   Check symmetry within a documented tolerance.
 -   Check positive definiteness using a robust method.
@@ -229,7 +258,7 @@ validate_system(A, b, symmetry_tol=1e-10)
 Responsibilities:
 
 -   Implement Cholesky factorization from scratch.
--   Return the lower-triangular matrix (L).
+-   Return the lower-triangular matrix $L$.
 -   Optionally record every calculation for the simulation.
 -   Detect a non-positive pivot and raise a meaningful exception.
 -   Keep the mathematical implementation independent of the UI.
@@ -260,8 +289,8 @@ can consume a lot of memory for large matrices.
 
 Responsibilities:
 
--   Implement forward substitution for (Ly=b).
--   Implement backward substitution for (L\^Tx=y).
+-   Implement forward substitution for $Ly=b$.
+-   Implement backward substitution for $L^Tx=y$.
 -   Check dimensions and zero/invalid diagonal values.
 -   Return the solution vector.
 
@@ -287,7 +316,7 @@ Responsibilities:
 
 Responsibilities:
 
--   Reconstruct (LL\^T).
+-   Reconstruct $LL^T$.
 -   Calculate factorization error and residuals.
 -   Compare results with NumPy.
 -   Run experiments over matrix sizes.
@@ -402,7 +431,7 @@ Tasks:
 -   [ ] Design the Streamlit interface.
 -   [ ] Add matrix and vector input.
 -   [ ] Add sample inputs and random matrix generation.
--   [ ] Display (A), (L), and (L\^T).
+-   [ ] Display $A$, $L$, and $L^T$.
 -   [ ] Display intermediate calculations and the current step.
 -   [ ] Add controls to advance through the trace.
 -   [ ] Add basic visual styling and usability improvements.
@@ -469,9 +498,9 @@ environment, and understand the planned module interfaces.
 
 ### Phase 1 --- Mathematical prototype
 
--   [ ] Work through a small (3`\times3`{=tex}) example by hand.
+-   [ ] Work through a small $3\times3$ example by hand.
 -   [ ] Implement the factorization in a simple local script.
--   [ ] Verify (LL\^T`\approx `{=tex}A).
+-   [ ] Verify $LL^T\approx A$.
 -   [ ] Review index conventions and formulas.
 -   [ ] Add a basic test.
 
@@ -567,9 +596,9 @@ The team should test both the algorithm and the application.
 
 ### Valid matrix tests
 
--   [ ] A simple (1`\times1`{=tex}) SPD matrix.
--   [ ] A known (2`\times2`{=tex}) SPD matrix.
--   [ ] A known (3`\times3`{=tex}) SPD matrix.
+-   [ ] A simple $1\times1$ SPD matrix.
+-   [ ] A known $2\times2$ SPD matrix.
+-   [ ] A known $3\times3$ SPD matrix.
 -   [ ] A larger generated SPD matrix.
 -   [ ] A matrix with small but valid positive pivots.
 -   [ ] Multiple right-hand-side vectors for the solver, if supported.
@@ -588,9 +617,9 @@ The team should test both the algorithm and the application.
 
 For each valid test matrix, verify:
 
--   [ ] (L) is lower triangular.
--   [ ] Diagonal entries of (L) are positive.
--   [ ] (LL\^T) reconstructs (A) within tolerance.
+-   [ ] $L$ is lower triangular.
+-   [ ] Diagonal entries of $L$ are positive.
+-   [ ] $LL^T$ reconstructs $A$ within tolerance.
 -   [ ] The custom solution agrees with the reference solution within an
     appropriate tolerance.
 -   [ ] The residual is small relative to the system's scale.
@@ -619,11 +648,11 @@ For several matrix sizes:
 
 For each test system:
 
--   Choose a known vector (x\_{`\mathrm{true}`{=tex}}).
--   Generate (b=Ax\_{`\mathrm{true}`{=tex}}).
+-   Choose a known vector $x_{\mathrm{true}}$.
+-   Generate $b=Ax_{\mathrm{true}}$.
 -   Solve the system using the custom Cholesky solver.
--   Compare (x\_{`\mathrm{computed}`{=tex}}) with
-    (x\_{`\mathrm{true}`{=tex}}).
+-   Compare $x_{\mathrm{computed}}$ with
+    $x_{\mathrm{true}}$.
 -   Calculate the residual and solution error.
 
 This provides a known answer against which to evaluate the algorithm.
@@ -822,6 +851,6 @@ At the first meeting, the team should:
 -   [ ] Agree on a realistic internal deadline for the MVP.
 
 **Recommended starting point:** implement and test the Cholesky
-factorization on a (3`\times3`{=tex}) matrix first. Once the numerical
+factorization on a $3\times3$ matrix first. Once the numerical
 core is correct, build the solver, trace, interface, and experiments
 around it.
